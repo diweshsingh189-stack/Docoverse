@@ -20,7 +20,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLanguage, onOpenUpl
           <span>Our Purpose & Ethics</span>
         </div>
         <h1 style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '12px' }}>
-          About ReportSetu
+          About DocoVerse
         </h1>
         <p style={{ fontSize: '1.15rem', color: 'var(--brand-primary)', fontWeight: 600, maxWidth: '700px', margin: '0 auto' }}>
           Every Report. Clearly Explained.
@@ -36,7 +36,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLanguage, onOpenUpl
           Millions of individuals receive medical diagnostic reports, insurance settlement notices, discharge summaries, and legal documents every day. More often than not, these documents are filled with dense Latin terms, confusing reference intervals, and technical jargon that create immense anxiety for patients and their families.
         </p>
         <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '24px' }}>
-          <strong>ReportSetu (Check.Doc..)</strong> was built to solve this exact problem: to act as an accessible bridge (Setu) between complex technical documents and simple human understanding in 11 Indian and regional languages.
+          <strong>DocoVerse</strong> was built to solve this exact problem: to act as an accessible bridge between complex technical documents and simple human understanding in 11 Indian and regional languages.
         </p>
 
         {/* Pillars Grid */}
@@ -79,7 +79,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLanguage, onOpenUpl
           Our Medical Safety & Ethics Charter
         </h3>
         <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: '14px' }}>
-          ReportSetu is strictly an educational tool. We adhere to these core principles:
+          DocoVerse is strictly an educational tool. We adhere to these core principles:
         </p>
         <ul style={{ paddingLeft: '20px', fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <li>We <strong>never diagnose diseases</strong> or provide definitive clinical prognostications.</li>

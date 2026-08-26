@@ -67,17 +67,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button 
           className="brand-logo" 
           onClick={() => handleNavClick('home')}
-          aria-label="ReportSetu Home"
+          aria-label="DocoVerse Home"
         >
           <div className="brand-icon-wrap">
             <FileText size={22} strokeWidth={2.5} />
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span>Report<span style={{ color: 'var(--brand-primary)' }}>Setu</span></span>
-              <span style={{ fontSize: '0.65rem', background: 'var(--brand-glow)', color: 'var(--brand-primary)', padding: '2px 6px', borderRadius: '4px', border: '1px solid var(--brand-primary)' }}>
-                Check.Doc..
-              </span>
+              <span>Doco<span style={{ color: 'var(--brand-primary)' }}>Verse</span></span>
             </div>
             <span className="brand-tagline-badge">{t.tagline}</span>
           </div>

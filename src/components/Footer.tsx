@@ -43,7 +43,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <FileText size={18} />
               </div>
               <span style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                Report<span style={{ color: 'var(--brand-primary)' }}>Setu</span>
+                Doco<span style={{ color: 'var(--brand-primary)' }}>Verse</span>
               </span>
             </div>
             <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', marginBottom: '8px', fontWeight: 600 }}>
@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({
         >
           <Stethoscope size={20} color="var(--brand-primary)" style={{ flexShrink: 0 }} />
           <div>
-            <strong>Medical & Legal Disclaimer:</strong> ReportSetu (Check.Doc..) provides educational explanations only. It does not replace professional medical diagnosis, advice, or treatment by a qualified doctor, nor does it constitute legal counsel. Always consult your healthcare provider regarding laboratory test results.
+            <strong>Medical & Legal Disclaimer:</strong> DocoVerse provides educational explanations only. It does not replace professional medical diagnosis, advice, or treatment by a qualified doctor, nor does it constitute legal counsel. Always consult your healthcare provider regarding laboratory test results.
           </div>
         </div>
 
@@ -154,7 +154,7 @@ export const Footer: React.FC<FooterProps> = ({
           }}
         >
           <div>
-            © {new Date().getFullYear()} ReportSetu (Check.Doc..). Built for clarity, designed for everyone.
+            © {new Date().getFullYear()} DocoVerse. Built for clarity, designed for everyone.
           </div>
           <div style={{ display: 'flex', gap: '16px' }}>
             <button onClick={() => onNavigate('privacy')} style={{ color: 'inherit' }}>Privacy Policy</button>

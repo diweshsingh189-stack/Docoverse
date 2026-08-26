@@ -42,7 +42,7 @@ export const ForOrganizationsView: React.FC<ForOrganizationsViewProps> = ({ curr
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div className="card" style={{ padding: '24px' }}>
             <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '12px' }}>
-              Why Healthcare Leaders Choose ReportSetu:
+              Why Healthcare Leaders Choose DocoVerse:
             </h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div style={{ display: 'flex', gap: '10px' }}>
@@ -73,7 +73,7 @@ export const ForOrganizationsView: React.FC<ForOrganizationsViewProps> = ({ curr
 
           <div style={{ padding: '16px', borderRadius: 'var(--radius-lg)', backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)', fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
             <ShieldCheck size={16} color="var(--brand-primary)" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
-            ReportSetu partners with registered clinical laboratories, diagnostic chains, NGOs, and hospitals through standard private APIs and on-premise deployments.
+            DocoVerse partners with registered clinical laboratories, diagnostic chains, NGOs, and hospitals through standard private APIs and on-premise deployments.
           </div>
         </div>
 

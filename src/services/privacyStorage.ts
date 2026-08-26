@@ -46,11 +46,11 @@ class PrivacyStorageService {
    */
   public generateSanitizedShareText(report: ReportAnalysis): string {
     const findingsList = report.importantFindings.map((f) => `• ${f}`).join('\n');
-    return `📄 Simplified Report Summary via ReportSetu (${report.documentType})\n\n` +
+    return `📄 Simplified Report Summary via DocoVerse (${report.documentType})\n\n` +
       `🔍 Executive Summary:\n${report.summary}\n\n` +
       `✨ Key Highlights:\n${findingsList}\n\n` +
       `📋 Parameters Evaluated: ${report.withinRangeCount} Normal | ${report.attentionCount} Needs Attention\n\n` +
-      `💡 Understand any report in simple language at ReportSetu (Check.Doc..)\n` +
+      `💡 Understand any report in simple language at DocoVerse\n` +
       `⚠️ Disclaimer: For educational understanding only. Always consult your healthcare professional.`;
   }
 
@@ -58,9 +58,9 @@ class PrivacyStorageService {
     this.feedbackHistory.push(feedback);
     if (typeof window !== 'undefined') {
       try {
-        const stored = JSON.parse(localStorage.getItem('reportsetu_feedback') || '[]');
+        const stored = JSON.parse(localStorage.getItem('docoverse_feedback') || '[]');
         stored.push(feedback);
-        localStorage.setItem('reportsetu_feedback', JSON.stringify(stored));
+        localStorage.setItem('docoverse_feedback', JSON.stringify(stored));
       } catch {
         // Safe fallback
       }

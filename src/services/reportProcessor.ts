@@ -129,7 +129,7 @@ export class ReportProcessorService {
         'Are there any follow-up tests or lifestyle recommendations based on this uploaded report?',
         'When should I schedule the next routine checkup?'
       ],
-      disclaimer: 'ReportSetu provides educational explanations and does not replace qualified professional medical or legal advice.',
+      disclaimer: 'DocoVerse provides educational explanations and does not replace qualified professional medical or legal advice.',
       createdAt: Date.now()
     };
   }
@@ -144,7 +144,7 @@ export class ReportProcessorService {
         summaryPrefix: 'रिपोर्ट का मुख्य सारांश:',
         normalBadge: 'सामान्य रेंज (Normal)',
         attentionBadge: 'ध्यान देने योग्य (Attention)',
-        disclaimerPrefix: 'महत्वपूर्ण सूचना: ReportSetu केवल शैक्षणिक समझ के लिए है।'
+        disclaimerPrefix: 'महत्वपूर्ण सूचना: DocoVerse केवल शैक्षणिक समझ के लिए है।'
       },
       bn: {
         summaryPrefix: 'রিপোর্টের মূল সারসংক্ষেপ:',

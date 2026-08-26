@@ -124,7 +124,7 @@ IMPRESSION: Microcytic Hypochromic Red Cell Picture with Mild Anemia.`,
       'Would you recommend an iron supplement or specific dietary changes (spinach, lentils, beets, vitamin C)?',
       'When should I repeat this CBC test to verify my hemoglobin recovery?'
     ],
-    disclaimer: 'ReportSetu provides educational explanations. Please consult a registered medical practitioner before starting iron supplements or medications.',
+    disclaimer: 'DocoVerse provides educational explanations. Please consult a registered medical practitioner before starting iron supplements or medications.',
     createdAt: Date.now()
   },
   lft: {
@@ -225,7 +225,7 @@ SUMMARY: Mild Transaminitis (ALT > AST). Normal Bilirubin and Albumin.`,
       'Do you suggest an abdominal ultrasound or repeating this test in 6 to 8 weeks?',
       'What dietary or weight adjustments should I make?'
     ],
-    disclaimer: 'ReportSetu provides educational explanations. Never stop prescribed medications without discussing with your doctor.',
+    disclaimer: 'DocoVerse provides educational explanations. Never stop prescribed medications without discussing with your doctor.',
     createdAt: Date.now()
   },
   lipid: {
@@ -313,7 +313,7 @@ RISK STRATIFICATION: Borderline High Cardiovascular Risk. Dyslipidemia.`,
       'Can I try a 3-month focused diet and cardio exercise regimen before starting medication?',
       'Should I undergo a baseline ECG or Coronary Calcium score?'
     ],
-    disclaimer: 'ReportSetu provides educational explanations. Cardiovascular health requires comprehensive physician evaluation.',
+    disclaimer: 'DocoVerse provides educational explanations. Cardiovascular health requires comprehensive physician evaluation.',
     createdAt: Date.now()
   },
   insurance: {
@@ -396,7 +396,7 @@ RESTORATION BENEFIT:                   Active (100% reload available)`,
       'Can the hospital provide an itemized consumable bill to submit to my optional consumable-rider cover?',
       'Is my discharge summary stamped and signed for tax exemption (Section 80D)?'
     ],
-    disclaimer: 'ReportSetu provides document explanations and is not an insurance ombudsman. Check your original policy terms.',
+    disclaimer: 'DocoVerse provides document explanations and is not an insurance ombudsman. Check your original policy terms.',
     createdAt: Date.now()
   }
 };
