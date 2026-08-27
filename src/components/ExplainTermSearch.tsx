@@ -89,7 +89,7 @@ export const ExplainTermSearch: React.FC<ExplainTermSearchProps> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter a medical or technical term (e.g. Creatinine, TSH, Platelets, FIR, Deductible)..."
+              placeholder="Enter a medical test or lab term (e.g. Creatinine, TSH, Platelets, Bilirubin, Vitamin D)..."
               style={{
                 width: '100%',
                 background: 'transparent',
@@ -165,7 +165,7 @@ export const ExplainTermSearch: React.FC<ExplainTermSearchProps> = ({
         {/* Quick Suggestion Chips */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginTop: '14px' }}>
           <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>Popular Searches:</span>
-          {['Hemoglobin', 'Creatinine', 'TSH', 'Platelets', 'HbA1c', 'SGPT', 'FIR', 'Deductible'].map((chip) => (
+          {['Hemoglobin', 'Creatinine', 'TSH', 'Platelets', 'HbA1c', 'SGPT', 'Bilirubin', 'CRP', 'Uric Acid', 'Vitamin D'].map((chip) => (
             <button
               key={chip}
               onClick={() => {

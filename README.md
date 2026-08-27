@@ -1,28 +1,28 @@
-L# DocoVerse 🌌
+# DocoVerse 🌌
 
 > **Every Report. Clearly Explained.**  
-> Demystifying complex medical tests, hospital discharge summaries, insurance policies, and legal documents into clear, easy-to-understand explanations across 11 Indian languages.
+> Demystifying complex medical tests, laboratory reports, blood profiles, and hospital discharge summaries into clear, easy-to-understand explanations across 11 Indian languages.
 
 ---
 
 ## ✨ Features
 
-- 🏥 **Comprehensive Document Simplification**: Understand CBC, LFT, KFT, Thyroid Profile, Lipid Profile, Ultrasound, ECG, Discharge Summaries, and Insurance EOBs in plain language.
+- 🏥 **Comprehensive Medical Report Simplification**: Understand CBC, LFT (Bilirubin/SGPT/SGOT), KFT (Creatinine/Uric Acid), Thyroid Profile (TSH/T3/T4), Lipid Profile (LDL/HDL/Triglycerides), Diabetes (HbA1c/Sugar), Vitamin D, CRP, and Ultrasound in plain language.
 - 🌐 **11 Indian & Regional Languages**: English, Hindi, Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi, and Urdu.
 - 🔒 **Zero Data Retention Privacy**: In-memory session processing. Erase data anytime with 1 click.
 - 🎙️ **Voice Narration (Text-to-Speech)**: Audio explanation playback in selected languages.
-- 📖 **Interactive Report Dictionary & Guides**: In-depth explanations for 40+ medical parameters and laboratory abbreviations.
-- 🧮 **Free Interactive Health & Document Tools**:
+- 📖 **Interactive Medical Report Dictionary & Guides**: In-depth explanations for laboratory parameters, reference ranges, and clinical abbreviations.
+- 🧮 **Free Interactive Health & Clinical Calculators**:
   - BMI & Health Category Calculator
+  - Age & Milestone Calculator
+  - Blood Glucose & Diabetes Stage Analyzer
+  - Hemoglobin & Anemia Range Indicator
+  - Complete Blood Count (CBC) Parameter Explorer
+  - Thyroid (TSH) Level Explainer
+  - Kidney eGFR & Creatinine Health Stage Estimator
+  - HbA1c to Estimated Average Glucose (eAG) Converter
+  - Lipid Profile & Cardiac Risk Evaluator
   - Blood Pressure Stage Classifier
-  - Lab Reference Range Explorer
-  - Insurance Deductible & Co-Pay Estimator
-  - Medical Terminology Decoder
-  - Prescription Abbreviation Glossary (OD, BD, TDS, HS, etc.)
-  - Organ-to-Test Body Map Explorer
-  - Doctor Consultation Question Generator
-  - Emergency Lab Red-Flag Checklist
-  - Zero-Data Privacy & HIPAA Compliance Validator
 
 ---
 

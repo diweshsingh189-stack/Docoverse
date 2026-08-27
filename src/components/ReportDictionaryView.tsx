@@ -23,16 +23,26 @@ export const ReportDictionaryView: React.FC<ReportDictionaryViewProps> = ({
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   const categories = [
-    { id: 'all', label: 'All Terms' },
-    { id: 'medical', label: '🩺 Medical & Blood Tests' },
-    { id: 'legal', label: '⚖️ Legal & Police' },
-    { id: 'insurance', label: '🛡️ Health & Motor Insurance' },
-    { id: 'vehicle', label: '🚗 Vehicle & RTO' },
+    { id: 'all', label: 'All Tests (16)' },
+    { id: 'blood', label: '🩸 Blood & CBC' },
+    { id: 'liver_kidney', label: '🧪 Liver & Kidney' },
+    { id: 'heart_lipid', label: '🫀 Heart & Lipids' },
+    { id: 'hormones', label: '🦋 Thyroid, Sugar & Vitamins' },
   ];
 
   const filteredTerms = useMemo(() => {
     return DICTIONARY_TERMS.filter((term) => {
-      const matchCategory = selectedCategory === 'all' || term.category === selectedCategory;
+      let matchCategory = true;
+      if (selectedCategory === 'blood') {
+        matchCategory = ['hemoglobin', 'platelets', 'wbc', 'rbc', 'esr'].includes(term.id);
+      } else if (selectedCategory === 'liver_kidney') {
+        matchCategory = ['creatinine', 'sgpt', 'sgot', 'bilirubin', 'uric_acid'].includes(term.id);
+      } else if (selectedCategory === 'heart_lipid') {
+        matchCategory = ['ldl', 'hdl', 'crp'].includes(term.id);
+      } else if (selectedCategory === 'hormones') {
+        matchCategory = ['tsh', 'hba1c', 'vitamin_d'].includes(term.id);
+      }
+
       const q = searchQuery.toLowerCase().trim();
       const matchQuery =
         !q ||
@@ -60,17 +70,17 @@ export const ReportDictionaryView: React.FC<ReportDictionaryViewProps> = ({
       <div style={{ textAlign: 'center', marginBottom: '36px' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 12px', borderRadius: 'var(--radius-full)', backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-subtle)', fontSize: '0.85rem', fontWeight: 600, color: 'var(--brand-primary)', marginBottom: '12px' }}>
           <BookOpen size={16} />
-          <span>Comprehensive Reference Library</span>
+          <span>Comprehensive Medical & Lab Reference Library</span>
         </div>
         <h1 style={{ fontSize: '2.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '10px' }}>
-          Report Dictionary & Term Explainer
+          Medical Report Dictionary & Lab Explainer
         </h1>
         <p style={{ fontSize: '1.05rem', color: 'var(--text-secondary)', maxWidth: '650px', margin: '0 auto' }}>
-          Demystifying complex abbreviations, laboratory markers, reference intervals, and official document jargon.
+          Demystifying complex medical abbreviations, laboratory test markers, reference ranges, and clinical numbers.
         </p>
       </div>
 
-      {/* Search and Category Filters Bar */}
+      {/* Search & Filter Bar */}
       <div className="card" style={{ padding: '20px', marginBottom: '32px' }}>
         <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ flex: 1, minWidth: '260px', position: 'relative' }}>
@@ -79,7 +89,7 @@ export const ReportDictionaryView: React.FC<ReportDictionaryViewProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by test, abbreviation (e.g. TSH, HbA1c, SGPT, FIR, Creatinine)..."
+              placeholder="Search by test, abbreviation (e.g. TSH, HbA1c, SGPT, Bilirubin, Vitamin D, Creatinine)..."
               style={{
                 width: '100%',
                 padding: '10px 14px 10px 42px',
