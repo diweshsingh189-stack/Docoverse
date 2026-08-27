@@ -13,6 +13,7 @@ import { ForOrganizationsView } from './components/ForOrganizationsView';
 import { AboutView } from './components/AboutView';
 import { PrivacyView } from './components/PrivacyView';
 import { Footer } from './components/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Language, ReportAnalysis } from './types';
 import { privacyStorage } from './services/privacyStorage';
 import { reportProcessor } from './services/reportProcessor';
@@ -97,7 +98,7 @@ export function App() {
             />
 
             {/* Instant Term Explainer Search */}
-            <div style={{ margin: '30px 0 20px' }}>
+            <div style={{ margin: '24px 0 16px' }}>
               <ExplainTermSearch
                 currentLanguage={currentLanguage}
                 onSelectTerm={(termId) => handleNavigateToDictionary(termId)}
@@ -187,6 +188,15 @@ export function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onSelectLanguage={(lang) => setCurrentLanguage(lang)}
+      />
+
+      {/* Clean Root-level Mobile Bottom Navigation */}
+      <MobileBottomNav
+        currentView={currentView}
+        onSelectView={(view) => {
+          setCurrentView(view);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
     </div>
   );

@@ -308,45 +308,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
       )}
-
-      {/* Floating Bottom Mobile Nav Bar */}
-      <nav className="mobile-bottom-bar" aria-label="Mobile Bottom Bar">
-        <button 
-          className={`bottom-tab ${currentView === 'home' ? 'active' : ''}`}
-          onClick={() => handleNavClick('home')}
-        >
-          <FileText size={18} />
-          <span>Home</span>
-        </button>
-        <button 
-          className={`bottom-tab ${currentView === 'upload' ? 'active' : ''}`}
-          onClick={() => handleNavClick('upload')}
-        >
-          <Upload size={18} />
-          <span>Upload</span>
-        </button>
-        <button 
-          className={`bottom-tab ${currentView === 'tools' ? 'active' : ''}`}
-          onClick={() => handleNavClick('tools')}
-        >
-          <Wrench size={18} />
-          <span>Tools</span>
-        </button>
-        <button 
-          className={`bottom-tab ${currentView === 'dictionary' ? 'active' : ''}`}
-          onClick={() => handleNavClick('dictionary')}
-        >
-          <BookMarked size={18} />
-          <span>Dictionary</span>
-        </button>
-        <button 
-          className={`bottom-tab ${currentView === 'guides' ? 'active' : ''}`}
-          onClick={() => handleNavClick('guides')}
-        >
-          <BookOpen size={18} />
-          <span>Guides</span>
-        </button>
-      </nav>
     </header>
   );
 };

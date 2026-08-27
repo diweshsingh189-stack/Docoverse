@@ -49,12 +49,11 @@ export const ExplainTermSearch: React.FC<ExplainTermSearchProps> = ({
   return (
     <div style={{ width: '100%', margin: '0 auto' }}>
       <div 
+        className="card"
         style={{
-          background: 'var(--bg-surface)',
-          border: '1px solid var(--border-medium)',
           borderRadius: 'var(--radius-xl)',
-          padding: '24px 28px',
-          boxShadow: 'var(--shadow-lg)',
+          padding: '22px',
+          boxShadow: 'var(--shadow-md)',
           position: 'relative',
         }}
       >

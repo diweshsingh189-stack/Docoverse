@@ -19,7 +19,7 @@ export const Hero: React.FC<HeroProps> = ({
   const t = TRANSLATIONS[currentLanguage] || TRANSLATIONS.en;
 
   return (
-    <section style={{ textAlign: 'center', padding: '48px 0 36px', position: 'relative' }}>
+    <section className="hero-section" style={{ textAlign: 'center', padding: '36px 0 28px', position: 'relative' }}>
       {/* Privacy guarantee badge */}
       <div 
         style={{
@@ -30,32 +30,32 @@ export const Hero: React.FC<HeroProps> = ({
           borderRadius: 'var(--radius-full)',
           backgroundColor: 'var(--bg-subtle)',
           border: '1px solid var(--border-medium)',
-          fontSize: '0.86rem',
+          fontSize: '0.84rem',
           fontWeight: 600,
           color: 'var(--text-secondary)',
-          marginBottom: '24px',
+          marginBottom: '18px',
           boxShadow: 'var(--shadow-sm)'
         }}
       >
-        <ShieldCheck size={17} color="var(--status-normal)" />
+        <ShieldCheck size={16} color="var(--status-normal)" />
         <span>{t.privacyGuarantee}</span>
       </div>
 
       {/* Main Hero Heading */}
       <h1 
         style={{
-          fontSize: 'clamp(2.2rem, 5vw, 3.6rem)',
+          fontSize: 'clamp(1.75rem, 4.5vw, 3.2rem)',
           fontWeight: 800,
-          lineHeight: 1.15,
-          letterSpacing: '-0.03em',
+          lineHeight: 1.2,
+          letterSpacing: '-0.025em',
           color: 'var(--text-primary)',
-          maxWidth: '900px',
-          margin: '0 auto 18px',
+          maxWidth: '860px',
+          margin: '0 auto 16px',
         }}
       >
         {t.heroHeading.split('.').map((part, index) => 
           part.trim() ? (
-            <span key={index} style={{ display: index > 0 ? 'inline' : 'inline' }}>
+            <span key={index} style={{ display: 'inline' }}>
               {index === 1 ? (
                 <span style={{ 
                   background: 'var(--brand-gradient)', 
@@ -75,10 +75,10 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Subtitle */}
       <p 
         style={{
-          fontSize: 'clamp(1rem, 2vw, 1.25rem)',
+          fontSize: 'clamp(0.92rem, 1.8vw, 1.15rem)',
           color: 'var(--text-secondary)',
-          maxWidth: '720px',
-          margin: '0 auto 32px',
+          maxWidth: '680px',
+          margin: '0 auto 24px',
           lineHeight: 1.55,
         }}
       >
@@ -91,57 +91,56 @@ export const Hero: React.FC<HeroProps> = ({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '14px',
+          gap: '12px',
           flexWrap: 'wrap',
-          marginBottom: '36px',
+          marginBottom: '28px',
         }}
       >
         <button 
           className="btn-primary" 
           onClick={onOpenUpload}
-          style={{ padding: '14px 28px', fontSize: '1.05rem' }}
+          style={{ padding: '12px 24px', fontSize: '1rem' }}
         >
-          <Upload size={20} />
+          <Upload size={18} />
           <span>{t.btnUploadReport}</span>
         </button>
 
         <button 
           className="btn-secondary" 
           onClick={onExploreGuides}
-          style={{ padding: '14px 24px', fontSize: '1.05rem' }}
+          style={{ padding: '12px 20px', fontSize: '1rem' }}
         >
-          <BookOpen size={20} color="var(--brand-primary)" />
+          <BookOpen size={18} color="var(--brand-primary)" />
           <span>{t.btnExploreGuides}</span>
         </button>
       </div>
 
       {/* Instant Sample Reports Selector Bar */}
       <div 
+        className="card"
         style={{
-          display: 'inline-flex',
+          display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           gap: '10px',
-          backgroundColor: 'var(--bg-surface)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '14px 20px',
-          boxShadow: 'var(--shadow-sm)',
+          maxWidth: '680px',
+          margin: '0 auto',
+          padding: '16px 20px',
         }}
       >
         <div style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <Sparkles size={14} color="var(--brand-primary)" />
           <span>No document right now? Test with one-click real samples:</span>
         </div>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', width: '100%' }}>
           <button
             onClick={() => onSelectSample('cbc')}
             style={{
-              padding: '6px 14px',
+              padding: '7px 14px',
               borderRadius: 'var(--radius-md)',
               backgroundColor: 'var(--bg-subtle)',
               border: '1px solid var(--border-subtle)',
-              fontSize: '0.85rem',
+              fontSize: '0.84rem',
               fontWeight: 600,
               color: 'var(--text-primary)',
               display: 'flex',
@@ -157,11 +156,11 @@ export const Hero: React.FC<HeroProps> = ({
           <button
             onClick={() => onSelectSample('lft')}
             style={{
-              padding: '6px 14px',
+              padding: '7px 14px',
               borderRadius: 'var(--radius-md)',
               backgroundColor: 'var(--bg-subtle)',
               border: '1px solid var(--border-subtle)',
-              fontSize: '0.85rem',
+              fontSize: '0.84rem',
               fontWeight: 600,
               color: 'var(--text-primary)',
               display: 'flex',
@@ -177,11 +176,11 @@ export const Hero: React.FC<HeroProps> = ({
           <button
             onClick={() => onSelectSample('lipid')}
             style={{
-              padding: '6px 14px',
+              padding: '7px 14px',
               borderRadius: 'var(--radius-md)',
               backgroundColor: 'var(--bg-subtle)',
               border: '1px solid var(--border-subtle)',
-              fontSize: '0.85rem',
+              fontSize: '0.84rem',
               fontWeight: 600,
               color: 'var(--text-primary)',
               display: 'flex',
@@ -197,11 +196,11 @@ export const Hero: React.FC<HeroProps> = ({
           <button
             onClick={() => onSelectSample('insurance')}
             style={{
-              padding: '6px 14px',
+              padding: '7px 14px',
               borderRadius: 'var(--radius-md)',
               backgroundColor: 'var(--bg-subtle)',
               border: '1px solid var(--border-subtle)',
-              fontSize: '0.85rem',
+              fontSize: '0.84rem',
               fontWeight: 600,
               color: 'var(--text-primary)',
               display: 'flex',
