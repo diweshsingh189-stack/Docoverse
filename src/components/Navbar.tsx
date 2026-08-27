@@ -201,7 +201,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Direct Upload CTA Button */}
           <button 
-            className="btn-primary" 
+            className="btn-primary desktop-upload-btn" 
             onClick={onOpenUpload}
             style={{ padding: '8px 16px', fontSize: '0.9rem' }}
           >
@@ -211,8 +211,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Mobile Hamburger Toggle */}
           <button 
-            className="theme-toggle-btn"
-            style={{ display: 'none' }}
+            className="theme-toggle-btn mobile-nav-toggle-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             id="mobile-nav-toggle"
             aria-label="Open menu"
@@ -222,9 +221,62 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
+      {/* Mobile Horizontal Scrollable Navigation Options Strip */}
+      <div className="mobile-nav-scroll-strip" aria-label="Mobile Navigation Bar">
+        <button 
+          className={`mobile-scroll-btn ${currentView === 'home' ? 'active' : ''}`}
+          onClick={() => handleNavClick('home')}
+        >
+          🏠 <span>{t.navHome}</span>
+        </button>
+        <button 
+          className={`mobile-scroll-btn ${currentView === 'upload' ? 'active' : ''}`}
+          onClick={() => handleNavClick('upload')}
+        >
+          📤 <span>{t.navUpload}</span>
+        </button>
+        <button 
+          className={`mobile-scroll-btn ${currentView === 'tools' ? 'active' : ''}`}
+          onClick={() => handleNavClick('tools')}
+        >
+          🛠 <span>{t.navFreeTools}</span>
+        </button>
+        <button 
+          className={`mobile-scroll-btn ${currentView === 'dictionary' ? 'active' : ''}`}
+          onClick={() => handleNavClick('dictionary')}
+        >
+          📖 <span>{t.navDictionary}</span>
+        </button>
+        <button 
+          className={`mobile-scroll-btn ${currentView === 'guides' ? 'active' : ''}`}
+          onClick={() => handleNavClick('guides')}
+        >
+          📚 <span>{t.navGuides}</span>
+        </button>
+        <button 
+          className={`mobile-scroll-btn ${currentView === 'organizations' ? 'active' : ''}`}
+          onClick={() => handleNavClick('organizations')}
+        >
+          🏥 <span>{t.navForOrg}</span>
+        </button>
+        <button 
+          className={`mobile-scroll-btn ${currentView === 'about' ? 'active' : ''}`}
+          onClick={() => handleNavClick('about')}
+        >
+          ℹ️ <span>{t.navAbout}</span>
+        </button>
+        <button 
+          className={`mobile-scroll-btn ${currentView === 'privacy' ? 'active' : ''}`}
+          onClick={() => handleNavClick('privacy')}
+        >
+          🔒 <span>{t.navPrivacy}</span>
+        </button>
+      </div>
+
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
         <div 
+          className="mobile-drawer-menu"
           style={{
             padding: '16px 20px 24px',
             borderTop: '1px solid var(--border-subtle)',
@@ -234,16 +286,67 @@ export const Navbar: React.FC<NavbarProps> = ({
             gap: '8px',
           }}
         >
-          <button className="nav-link-btn" onClick={() => handleNavClick('home')}>🏠 {t.navHome}</button>
-          <button className="nav-link-btn" onClick={() => handleNavClick('upload')}>📤 {t.navUpload}</button>
-          <button className="nav-link-btn" onClick={() => handleNavClick('tools')}>🛠 {t.navFreeTools}</button>
-          <button className="nav-link-btn" onClick={() => handleNavClick('dictionary')}>📖 {t.navDictionary}</button>
-          <button className="nav-link-btn" onClick={() => handleNavClick('guides')}>📚 {t.navGuides}</button>
-          <button className="nav-link-btn" onClick={() => handleNavClick('organizations')}>🏥 {t.navForOrg}</button>
-          <button className="nav-link-btn" onClick={() => handleNavClick('about')}>ℹ️ {t.navAbout}</button>
-          <button className="nav-link-btn" onClick={() => handleNavClick('privacy')}>🔒 {t.navPrivacy}</button>
+          <button className={`nav-link-btn ${currentView === 'home' ? 'active' : ''}`} onClick={() => handleNavClick('home')}>🏠 {t.navHome}</button>
+          <button className={`nav-link-btn ${currentView === 'upload' ? 'active' : ''}`} onClick={() => handleNavClick('upload')}>📤 {t.navUpload}</button>
+          <button className={`nav-link-btn ${currentView === 'tools' ? 'active' : ''}`} onClick={() => handleNavClick('tools')}>🛠 {t.navFreeTools}</button>
+          <button className={`nav-link-btn ${currentView === 'dictionary' ? 'active' : ''}`} onClick={() => handleNavClick('dictionary')}>📖 {t.navDictionary}</button>
+          <button className={`nav-link-btn ${currentView === 'guides' ? 'active' : ''}`} onClick={() => handleNavClick('guides')}>📚 {t.navGuides}</button>
+          <button className={`nav-link-btn ${currentView === 'organizations' ? 'active' : ''}`} onClick={() => handleNavClick('organizations')}>🏥 {t.navForOrg}</button>
+          <button className={`nav-link-btn ${currentView === 'about' ? 'active' : ''}`} onClick={() => handleNavClick('about')}>ℹ️ {t.navAbout}</button>
+          <button className={`nav-link-btn ${currentView === 'privacy' ? 'active' : ''}`} onClick={() => handleNavClick('privacy')}>🔒 {t.navPrivacy}</button>
+          
+          <button 
+            className="btn-primary" 
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenUpload();
+            }}
+            style={{ marginTop: '8px', width: '100%', padding: '12px', justifyContent: 'center' }}
+          >
+            <Upload size={18} />
+            <span>{t.btnUploadReport}</span>
+          </button>
         </div>
       )}
+
+      {/* Floating Bottom Mobile Nav Bar */}
+      <nav className="mobile-bottom-bar" aria-label="Mobile Bottom Bar">
+        <button 
+          className={`bottom-tab ${currentView === 'home' ? 'active' : ''}`}
+          onClick={() => handleNavClick('home')}
+        >
+          <FileText size={18} />
+          <span>Home</span>
+        </button>
+        <button 
+          className={`bottom-tab ${currentView === 'upload' ? 'active' : ''}`}
+          onClick={() => handleNavClick('upload')}
+        >
+          <Upload size={18} />
+          <span>Upload</span>
+        </button>
+        <button 
+          className={`bottom-tab ${currentView === 'tools' ? 'active' : ''}`}
+          onClick={() => handleNavClick('tools')}
+        >
+          <Wrench size={18} />
+          <span>Tools</span>
+        </button>
+        <button 
+          className={`bottom-tab ${currentView === 'dictionary' ? 'active' : ''}`}
+          onClick={() => handleNavClick('dictionary')}
+        >
+          <BookMarked size={18} />
+          <span>Dictionary</span>
+        </button>
+        <button 
+          className={`bottom-tab ${currentView === 'guides' ? 'active' : ''}`}
+          onClick={() => handleNavClick('guides')}
+        >
+          <BookOpen size={18} />
+          <span>Guides</span>
+        </button>
+      </nav>
     </header>
   );
 };

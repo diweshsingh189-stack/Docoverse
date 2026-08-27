@@ -351,12 +351,216 @@ input, textarea, select {
   border: 1px solid var(--status-warning-border);
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 900px) {
+/* Mobile Nav & Toggle Button */
+.mobile-nav-toggle-btn {
+  display: none;
+}
+
+.mobile-nav-scroll-strip {
+  display: none;
+}
+
+.mobile-bottom-bar {
+  display: none;
+}
+
+/* Grid & View Layouts */
+.free-tools-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.report-guides-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+.org-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* 13.6-inch Laptops and Medium Desktops (1080px - 1440px) */
+@media (max-width: 1180px) {
+  .nav-link-btn {
+    padding: 6px 10px;
+    font-size: 0.86rem;
+  }
+  .nav-inner {
+    padding: 12px 16px;
+  }
+  .free-tools-layout {
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+  }
+  .report-guides-layout {
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+  }
+}
+
+/* Tablets & Small Laptops (under 1024px) */
+@media (max-width: 1024px) {
   .nav-links {
     display: none;
   }
+  .mobile-nav-toggle-btn {
+    display: flex;
+  }
+  .desktop-upload-btn {
+    display: none;
+  }
+
+  /* Mobile Horizontal Scroll Strip with all options */
+  .mobile-nav-scroll-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    overflow-x: auto;
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .mobile-nav-scroll-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-scroll-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .mobile-scroll-btn:hover, .mobile-scroll-btn.active {
+    background: var(--brand-gradient);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 2px 8px var(--brand-glow);
+  }
+
+  /* Bottom Mobile Nav Bar */
+  .mobile-bottom-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    backdrop-filter: blur(14px);
+    z-index: 1000;
+    justify-content: space-around;
+    align-items: center;
+    padding: 4px 6px;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  }
+  .bottom-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex: 1;
+    padding: 4px;
+    transition: color 0.15s ease;
+  }
+  .bottom-tab.active {
+    color: var(--brand-primary);
+  }
+  .bottom-tab.active svg {
+    stroke: var(--brand-primary);
+  }
   .main-content {
-    padding: 16px 14px 60px;
+    padding-bottom: 90px !important;
+  }
+
+  .report-guides-layout {
+    grid-template-columns: 1fr;
+  }
+  .free-tools-layout {
+    grid-template-columns: 1fr;
+  }
+  .free-tools-sidebar {
+    display: flex;
+    flex-direction: row !important;
+    overflow-x: auto;
+    padding: 12px !important;
+    gap: 8px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .free-tools-sidebar button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .org-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
+
+/* Mobile Phones (under 768px) */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 14px 12px 90px;
+  }
+  .card {
+    padding: 18px 14px;
+    border-radius: var(--radius-md);
+  }
+  .glass-card {
+    padding: 20px 16px;
+    border-radius: var(--radius-lg);
+  }
+  .brand-logo {
+    font-size: 1.15rem;
+  }
+  .brand-icon-wrap {
+    width: 32px;
+    height: 32px;
+  }
+  .lang-select-btn span:last-child {
+    display: none;
+  }
+  .lang-select-btn {
+    padding: 7px 10px;
+  }
+}
+
+/* Extra Small Phones (under 480px) */
+@media (max-width: 480px) {
+  .nav-inner {
+    padding: 10px 12px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .lang-select-btn, .theme-toggle-btn {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+  .btn-primary, .btn-secondary {
+    padding: 9px 14px;
+    font-size: 0.88rem;
+  }
+}
+

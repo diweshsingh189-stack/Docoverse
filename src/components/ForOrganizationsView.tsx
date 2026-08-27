@@ -37,7 +37,7 @@ export const ForOrganizationsView: React.FC<ForOrganizationsViewProps> = ({ curr
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px', alignItems: 'start' }}>
+      <div className="org-layout">
         {/* Value Proposition */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div className="card" style={{ padding: '24px' }}>

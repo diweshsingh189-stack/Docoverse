@@ -185,9 +185,9 @@ export const FreeToolsView: React.FC<FreeToolsViewProps> = ({
       </div>
 
       {/* Main Grid: Tool Sidebar Navigation + Active Tool Workspace */}
-      <div style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '28px', alignItems: 'start' }}>
+      <div className="free-tools-layout">
         {/* Tool Selector Sidebar */}
-        <div className="card" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <div className="card free-tools-sidebar" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <div style={{ padding: '6px 12px', fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Choose a Free Tool:
           </div>

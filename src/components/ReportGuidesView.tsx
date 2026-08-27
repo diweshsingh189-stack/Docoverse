@@ -82,7 +82,7 @@ export const ReportGuidesView: React.FC<ReportGuidesViewProps> = ({
       </div>
 
       {/* Main Guide Detail Layout */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: '28px', alignItems: 'start' }}>
+      <div className="report-guides-layout">
         {/* Left: Guide Content */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* Guide Header Card */}
