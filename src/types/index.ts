@@ -20,15 +20,14 @@ export interface LanguageOption {
 
 export type DocumentCategory = 
   | 'medical'
-  | 'vehicle'
-  | 'insurance'
-  | 'government'
-  | 'legal'
-  | 'police_fir'
-  | 'education'
-  | 'property'
-  | 'technical'
-  | 'general';
+  | 'medical_blood'
+  | 'medical_biochem'
+  | 'medical_cardiac'
+  | 'medical_diabetes'
+  | 'medical_urine'
+  | 'medical_imaging'
+  | 'medical_prescription'
+  | 'general_medical';
 
 export type ResultStatus = 'normal' | 'attention' | 'warning';
 

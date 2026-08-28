@@ -316,87 +316,103 @@ RISK STRATIFICATION: Borderline High Cardiovascular Risk. Dyslipidemia.`,
     disclaimer: 'DocoVerse provides educational explanations. Cardiovascular health requires comprehensive physician evaluation.',
     createdAt: Date.now()
   },
-  insurance: {
-    id: 'sample-insurance-004',
-    title: 'Health Insurance Claim & Deductible Policy Document',
-    documentType: 'Insurance Policy / Settlement Summary',
-    category: 'insurance',
-    dateOfReport: '2026-07-12',
-    patientOrSubjectName: 'Policyholder: Rajesh Verma',
-    originalText: `NATIONAL STAR HEALTH INSURANCE CO.
-POLICY SUMMARY & SETTLEMENT ADVICE
-POLICY NO: STAR-HL-2024-998124 | TPA: MEDI-ASSIST INDIA
-INSURED NAME: Rajesh Verma | SUM INSURED: ₹10,00,000
+  kft: {
+    id: 'sample-kft-004',
+    title: 'Kidney Function Test (KFT / RFT) & Renal Profile',
+    documentType: 'Kidney Function Test (KFT)',
+    category: 'medical',
+    dateOfReport: '2026-08-22',
+    patientOrSubjectName: 'Ramesh Patel (Age 54 / Male)',
+    originalText: `APEX DIAGNOSTIC PATHOLOGY
+PATIENT: Ramesh Patel | AGE: 54 Y / M | DATE: 22-Aug-2026
+TEST: RENAL / KIDNEY FUNCTION TEST (SERUM)
 
-CLAIM PARTICULARS:
-Total Hospital Bill Claimed: ₹1,85,000
-Hospitalization: Apollo Hospitals (4 Days In-Patient)
-
-DEDUCTIONS & ADMISSIBLE BREAKDOWN:
+TEST NAME                    RESULT   UNIT    REFERENCE INTERVAL
 -------------------------------------------------------------
-1. Admissible Medical Expenses:        ₹1,55,000
-2. Room Rent Cap Deduction:            ₹12,000 (Room opted exceeded 1% cap)
-3. Non-Medical Items (Consumables):    ₹18,000 (PPE, Syringes, Gloves, Admin)
-4. Co-Payment / Deductible Clause:     ₹0 (Nil co-pay for age < 60)
+Serum Creatinine             1.6 (H)  mg/dL   0.7 - 1.3
+Blood Urea Nitrogen (BUN)    28 (H)   mg/dL   7 - 20
+Serum Urea                   60 (H)   mg/dL   15 - 45
+Serum Uric Acid              7.8 (H)  mg/dL   3.5 - 7.2
+eGFR (CKD-EPI)               48 (L)   mL/min  > 90 (Normal)
+Sodium (Na+)                 138      mmol/L  135 - 145
+Potassium (K+)               4.4      mmol/L  3.5 - 5.1
+Chloride (Cl-)               101      mmol/L  96 - 106
 -------------------------------------------------------------
-FINAL AMOUNT APPROVED / DISBURSED:     ₹1,55,000
-PATIENT OUT-OF-POCKET LIABILITY:       ₹30,000 (Room difference + Consumables)
-RESTORATION BENEFIT:                   Active (100% reload available)`,
-    summary: 'Your insurance claim of ₹1,85,000 was approved for ₹1,55,000. The remaining ₹30,000 represents out-of-pocket expenses because ₹12,000 exceeded the policy\'s 1% room rent limit and ₹18,000 was for non-payable hospital consumables (gloves, administrative charges, PPE). Your full ₹10 Lakh sum insured has auto-restoration active.',
+IMPRESSION: Mildly reduced kidney filtration rate (Elevated Creatinine/BUN). Electrolytes normal.`,
+    summary: 'Your kidney function report shows mild elevation in waste filtration markers (Creatinine 1.6 mg/dL, BUN 28 mg/dL, and Uric Acid 7.8 mg/dL), leading to an estimated glomerular filtration rate (eGFR) of 48 mL/min. Importantly, your essential body electrolytes (Sodium 138, Potassium 4.4, Chloride 101) are in perfect balance.',
     importantFindings: [
-      'Approved Claim: ₹1,55,000 was successfully disbursed to the hospital directly.',
-      'Room Rent Cap Penalty: ₹12,000 deducted because the selected hospital room exceeded your policy\'s daily room allowance.',
-      'Non-Medical Consumables: ₹18,000 for disposables/sanitizers is excluded under standard IRDAI clauses.',
-      'Full Restored Coverage: ₹10,00,000 restoration benefit remains active for future unrelated hospitalizations.'
+      'Serum Creatinine is 1.6 mg/dL (Above normal 0.7–1.3 mg/dL range, indicating kidneys are filtering waste slower than ideal).',
+      'Blood Urea Nitrogen (BUN) is 28 mg/dL (Elevated alongside creatinine).',
+      'Serum Uric Acid is 7.8 mg/dL (Slightly high, keep well hydrated to prevent joint discomfort or stones).',
+      'Electrolytes (Sodium, Potassium, Chloride) are fully normal and stable.'
     ],
     withinRangeCount: 3,
-    attentionCount: 2,
+    attentionCount: 4,
     results: [
       {
-        test: 'Disbursed Amount',
-        value: '₹1,55,000',
-        unit: 'INR',
-        referenceRange: 'Claim: ₹1,85,000',
+        test: 'Serum Creatinine',
+        value: '1.6',
+        unit: 'mg/dL',
+        referenceRange: '0.7 - 1.3',
+        status: 'attention',
+        simpleExplanation: 'Waste product from muscle metabolism filtered by kidneys. Mildly elevated.',
+        sourceText: 'Serum Creatinine 1.6 (H) mg/dL 0.7 - 1.3'
+      },
+      {
+        test: 'Blood Urea Nitrogen (BUN)',
+        value: '28',
+        unit: 'mg/dL',
+        referenceRange: '7 - 20',
+        status: 'attention',
+        simpleExplanation: 'Waste from dietary protein breakdown. Elevated alongside creatinine.',
+        sourceText: 'Blood Urea Nitrogen (BUN) 28 (H) mg/dL 7 - 20'
+      },
+      {
+        test: 'Serum Uric Acid',
+        value: '7.8',
+        unit: 'mg/dL',
+        referenceRange: '3.5 - 7.2',
+        status: 'attention',
+        simpleExplanation: 'Byproduct of purines from food. High levels can crystallize in joints or kidneys.',
+        sourceText: 'Serum Uric Acid 7.8 (H) mg/dL 3.5 - 7.2'
+      },
+      {
+        test: 'Sodium (Na+)',
+        value: '138',
+        unit: 'mmol/L',
+        referenceRange: '135 - 145',
         status: 'normal',
-        simpleExplanation: 'The portion of the hospital bill paid directly by the insurance company.',
-        sourceText: 'FINAL AMOUNT APPROVED: ₹1,55,000'
+        simpleExplanation: 'Major electrolyte controlling fluid balance and nerve signals. Completely normal.',
+        sourceText: 'Sodium (Na+) 138 mmol/L 135 - 145'
       },
       {
-        test: 'Room Rent Deductions',
-        value: '₹12,000',
-        unit: 'INR',
-        referenceRange: 'Cap: 1% of Sum Insured',
-        status: 'attention',
-        simpleExplanation: 'Extra cost because your hospital room daily fee was higher than your policy tier.',
-        sourceText: 'Room Rent Cap Deduction: ₹12,000'
-      },
-      {
-        test: 'Non-Medical Consumables',
-        value: '₹18,000',
-        unit: 'INR',
-        referenceRange: 'Non-payable items',
-        status: 'attention',
-        simpleExplanation: 'Items like syringes, gloves, gowns, and administrative charges not covered by standard policies.',
-        sourceText: 'Non-Medical Items: ₹18,000'
+        test: 'Potassium (K+)',
+        value: '4.4',
+        unit: 'mmol/L',
+        referenceRange: '3.5 - 5.1',
+        status: 'normal',
+        simpleExplanation: 'Crucial electrolyte for heart rhythm and muscle contraction. Perfectly safe.',
+        sourceText: 'Potassium (K+) 4.4 mmol/L 3.5 - 5.1'
       }
     ],
     medicalTerms: [
       {
-        term: 'Room Rent Pro-Rata Deduction',
-        simpleMeaning: 'When you pick a room more expensive than your policy limit, doctors fees and ICU charges are also proportionately deducted.',
-        importance: 'Always choose a room category strictly within your policy limit to avoid out-of-pocket penalties.'
+        term: 'eGFR (Estimated Glomerular Filtration Rate)',
+        simpleMeaning: 'A calculated score showing how many milliliters of blood your kidneys clean per minute.',
+        importance: 'Key benchmark for nephrologists to monitor kidney health over time.'
       },
       {
-        term: 'Restoration Benefit',
-        simpleMeaning: 'A policy feature that reloads your entire Sum Insured back to 100% if exhausted during the year.',
-        importance: 'Provides peace of mind for any subsequent medical emergency.'
+        term: 'Electrolyte Homeostasis',
+        simpleMeaning: 'The healthy balance of salts like Sodium and Potassium in your blood.',
+        importance: 'Confirms that kidneys are effectively regulating critical cardiac salts.'
       }
     ],
     doctorQuestions: [
-      'Can the hospital provide an itemized consumable bill to submit to my optional consumable-rider cover?',
-      'Is my discharge summary stamped and signed for tax exemption (Section 80D)?'
+      'Could this creatinine level be influenced by mild dehydration, blood pressure medication, or diet?',
+      'Do you recommend an ultrasound of the kidneys (KUB) or a urine routine & microalbumin test?',
+      'What hydration and dietary protein modifications should I follow?'
     ],
-    disclaimer: 'DocoVerse provides document explanations and is not an insurance ombudsman. Check your original policy terms.',
+    disclaimer: 'DocoVerse provides educational explanations. Always consult a nephrologist or physician for clinical management.',
     createdAt: Date.now()
   }
 };

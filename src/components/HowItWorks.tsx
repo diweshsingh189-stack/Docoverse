@@ -17,7 +17,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ currentLanguage }) => {
       desc: t.step1Desc,
       icon: <UploadCloud size={28} color="#0ea5e9" />,
       color: '#0ea5e9',
-      features: ['PDF, JPG, PNG', 'Auto-detect Document Type', 'Private in-memory upload']
+      features: ['PDF, JPG, PNG', 'Auto-detect Medical Report Type', 'Private in-memory upload']
     },
     {
       num: '02',

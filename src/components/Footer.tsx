@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({
               {t.tagline}
             </p>
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: '16px' }}>
-              Transforming complex medical tests, legal notices, and official paperwork into simple, everyday language across 11 Indian languages.
+              Transforming complex medical diagnostic tests, blood panels, and clinical pathology reports into simple, everyday language across 11 Indian languages.
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', color: 'var(--status-normal)', fontWeight: 600 }}>
               <ShieldCheck size={16} />
@@ -135,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({
         >
           <Stethoscope size={20} color="var(--brand-primary)" style={{ flexShrink: 0 }} />
           <div>
-            <strong>Medical & Legal Disclaimer:</strong> DocoVerse provides educational explanations only. It does not replace professional medical diagnosis, advice, or treatment by a qualified doctor, nor does it constitute legal counsel. Always consult your healthcare provider regarding laboratory test results.
+            <strong>Medical Disclaimer:</strong> DocoVerse provides educational explanations only. It does not replace professional medical diagnosis, advice, or treatment by a qualified registered doctor. Always consult your healthcare provider regarding laboratory test results.
           </div>
         </div>
 

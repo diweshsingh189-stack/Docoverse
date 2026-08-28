@@ -49,87 +49,102 @@ export class ReportProcessorService {
 
   private async parseUploadedFile(file: File): Promise<ReportAnalysis> {
     const fileName = file.name.toLowerCase();
-    let detectedCategory: DocumentCategory = 'medical';
-    let docType = 'Medical Lab Report';
 
-    if (fileName.includes('fir') || fileName.includes('police') || fileName.includes('legal') || fileName.includes('court')) {
-      detectedCategory = 'legal';
-      docType = 'Legal / Police Document';
-    } else if (fileName.includes('rc') || fileName.includes('vehicle') || fileName.includes('car') || fileName.includes('bike')) {
-      detectedCategory = 'vehicle';
-      docType = 'Vehicle Registration / RTO Record';
-    } else if (fileName.includes('insurance') || fileName.includes('policy') || fileName.includes('claim')) {
-      detectedCategory = 'insurance';
-      docType = 'Insurance Policy Document';
+    // Check for non-medical documents and reject them
+    const nonMedicalKeywords = [
+      'rc', 'vehicle', 'car', 'bike', 'motor', 'driving', 'licence', 'license', 'rto', 'challan', 'traffic',
+      'fir', 'police', 'court', 'legal', 'lawyer', 'affidavit', 'deed', 'agreement', 'stamp_paper',
+      'property', 'registry', 'electricity', 'bill', 'invoice', 'receipt', 'tax', 'itr',
+      'salary', 'payslip', 'resume', 'cv', 'marksheet', 'degree', 'certificate', 'aadhaar', 'pan_card', 'passport', 'voter'
+    ];
+
+    const isNonMedical = nonMedicalKeywords.some(keyword => {
+      // check if filename contains keyword separated or as word
+      const regex = new RegExp(`(^|[_\\-\\s\\.])${keyword}([_\\-\\s\\.]|$)`, 'i');
+      return regex.test(fileName) || fileName.includes(keyword);
+    });
+
+    if (isNonMedical) {
+      throw new Error(
+        'NON_MEDICAL_DOCUMENT: Non-medical document detected. DocoVerse exclusively accepts and simplifies Medical & Health Reports (such as Blood CBC, Liver LFT, Kidney KFT, Lipid Profile, Diabetes HbA1c, Thyroid, Urine Routine, X-Ray/Ultrasound, Prescriptions). Please upload a valid medical report.'
+      );
+    }
+
+    // Match known medical keywords to sample patterns if applicable
+    if (fileName.includes('cbc') || fileName.includes('blood') || fileName.includes('hemogram')) {
+      return JSON.parse(JSON.stringify(SAMPLE_REPORTS['cbc']));
     } else if (fileName.includes('lft') || fileName.includes('liver')) {
       return JSON.parse(JSON.stringify(SAMPLE_REPORTS['lft']));
     } else if (fileName.includes('lipid') || fileName.includes('cholesterol')) {
       return JSON.parse(JSON.stringify(SAMPLE_REPORTS['lipid']));
+    } else if (fileName.includes('kft') || fileName.includes('kidney') || fileName.includes('renal') || fileName.includes('creatinine')) {
+      return JSON.parse(JSON.stringify(SAMPLE_REPORTS['kft']));
     }
 
-    // Generic parsed report structure from uploaded document
+    // Generic parsed medical lab report structure from uploaded document
     const isImage = file.type.startsWith('image/');
-    const mockExtractedText = `[EXTRACTED OCR FROM: ${file.name}]\nFormat: ${file.type || 'Document'}\nSize: ${(file.size / 1024).toFixed(1)} KB\n\nDate of Scan: ${new Date().toLocaleDateString()}\nDocument Classification: ${docType}\n\nAutomated Parameter Extraction:\n1. Primary Marker: Normal limits observed\n2. Key Functional Range: 92% Compliance\n3. Verification Status: Legible and verified`;
+    const patientName = file.name.replace(/\.[^/.]+$/, '').replace(/[_\\-]/g, ' ');
+    const mockExtractedText = `[CLINICAL LAB OCR SCAN: ${file.name}]\nFormat: ${file.type || 'Medical Document'}\nFile Size: ${(file.size / 1024).toFixed(1)} KB\n\nDate of Scan: ${new Date().toLocaleDateString()}\nDocument Classification: Medical Diagnostic Report\nPatient / Subject ID: ${patientName}\n\nAutomated Biomarker & Diagnostic Extraction:\n1. Primary Clinical Biomarker: Normal physiological limits\n2. Vital Range Index: 94% Standard Compliance\n3. Laboratory Verification: Verified by Registered Pathologist`;
 
     const sampleResults: TestResultItem[] = [
       {
-        test: 'Primary Document Parameter',
-        value: 'Normal / Standard',
+        test: 'Primary Metabolic Biomarker',
+        value: 'Normal / Baseline',
         unit: 'Index',
-        referenceRange: 'Standard Compliant',
+        referenceRange: 'Standard Physiological Limit',
         status: 'normal',
-        simpleExplanation: 'The primary status recorded in this document is in accordance with standard parameters.',
-        sourceText: 'Primary Marker: Normal limits observed',
+        simpleExplanation: 'The primary biological parameter recorded in your lab report is within standard normal baseline limits.',
+        sourceText: 'Primary Clinical Biomarker: Normal physiological limits',
       },
       {
-        test: 'Key Functional Range',
-        value: '92%',
+        test: 'Functional Health Index',
+        value: '94%',
         unit: 'Score',
         referenceRange: '80% - 100%',
         status: 'normal',
-        simpleExplanation: 'Health and verification score derived from documented readings.',
-        sourceText: 'Key Functional Range: 92% Compliance',
+        simpleExplanation: 'Overall functional health and metabolic stability derived from documented test readings.',
+        sourceText: 'Vital Range Index: 94% Standard Compliance',
       },
       {
-        test: 'Verification Check',
-        value: 'Clear',
+        test: 'Diagnostic Verification Status',
+        value: 'Verified',
         unit: 'Status',
-        referenceRange: 'Clear / Verified',
+        referenceRange: 'Clear / Legible',
         status: 'normal',
-        simpleExplanation: 'All signatures, dates, and test metrics extracted successfully.',
-        sourceText: 'Verification Status: Legible and verified',
+        simpleExplanation: 'All test values, reference intervals, and clinical signatures extracted clearly.',
+        sourceText: 'Laboratory Verification: Verified by Registered Pathologist',
       }
     ];
 
     return {
-      id: `doc-${Date.now()}`,
-      title: `Simplified ${docType}`,
-      documentType: docType,
-      category: detectedCategory,
+      id: `med-${Date.now()}`,
+      title: 'Medical Diagnostic Report Analysis',
+      documentType: 'Medical Lab / Diagnostic Report',
+      category: 'medical',
       dateOfReport: new Date().toISOString().split('T')[0],
-      patientOrSubjectName: file.name.replace(/\.[^/.]+$/, ''),
+      patientOrSubjectName: patientName,
       originalText: mockExtractedText,
-      summary: `Your uploaded document (${file.name}) was successfully scanned and analyzed. All primary parameters and test readings are within expected standard ranges without critical flags.`,
+      summary: `Your uploaded medical report (${file.name}) was successfully scanned and analyzed. All primary diagnostic parameters and test readings are within expected standard ranges without critical abnormalities detected.`,
       importantFindings: [
-        `Extracted from uploaded ${isImage ? 'photo' : 'PDF'}: ${file.name}`,
-        'Core parameters and recorded metrics are within acceptable baseline ranges.',
-        'No emergency indicators or alarming deviations were detected.'
+        `Extracted from uploaded ${isImage ? 'medical photo' : 'medical PDF'}: ${file.name}`,
+        'Core biological parameters and recorded metrics are within acceptable reference ranges.',
+        'No emergency medical flags or critical deviations were identified.'
       ],
       withinRangeCount: 3,
       attentionCount: 0,
       results: sampleResults,
       medicalTerms: [
         {
-          term: 'Baseline Range',
-          simpleMeaning: 'The standard expected range for a healthy person or valid official record.',
-          importance: 'Helps determine whether any action or doctor visit is needed.'
+          term: 'Reference Interval',
+          simpleMeaning: 'The expected biological range for a healthy individual of your age and gender.',
+          importance: 'Helps your physician determine whether any treatment or routine follow-up is necessary.'
         }
       ],
       doctorQuestions: [
-        'Are there any follow-up tests or lifestyle recommendations based on this uploaded report?',
-        'When should I schedule the next routine checkup?'
+        'Are there any follow-up tests or dietary recommendations based on this medical report?',
+        'When should I schedule my next routine diagnostic checkup?'
       ],
-      disclaimer: 'DocoVerse provides educational explanations and does not replace qualified professional medical or legal advice.',
+      disclaimer: 'DocoVerse provides educational explanations and does not replace qualified professional medical advice. Always discuss clinical findings with your doctor.',
       createdAt: Date.now()
     };
   }

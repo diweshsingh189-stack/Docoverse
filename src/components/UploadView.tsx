@@ -40,23 +40,48 @@ export const UploadView: React.FC<UploadViewProps> = ({
   const t = TRANSLATIONS[targetLang] || TRANSLATIONS.en;
 
   const categories: { id: DocumentCategory | 'auto'; label: string }[] = [
-    { id: 'auto', label: '⚡ Auto Detect Document Type' },
-    { id: 'medical', label: '🩺 Medical (CBC, LFT, KFT, Thyroid, Urine, Sugar)' },
-    { id: 'insurance', label: '🛡️ Health / Motor Insurance Policy & Claims' },
-    { id: 'vehicle', label: '🚗 Vehicle RC & Transport Documents' },
-    { id: 'legal', label: '⚖️ Legal & Court Documents' },
-    { id: 'police_fir', label: '🚔 Police / FIR Notice' },
-    { id: 'government', label: '🏛️ Government & ID Documents' },
-    { id: 'property', label: '🏠 Property & Sale Deeds' },
-    { id: 'education', label: '🎓 Education & Degree Certificates' },
-    { id: 'general', label: '📄 General Official Documents' },
+    { id: 'auto', label: '⚡ Auto Detect Medical Report (Only Medical: CBC, LFT, KFT, Lipid, Sugar, Thyroid, Scans, etc.)' },
+    { id: 'medical_blood', label: '🩸 Blood & Hematology Medical Lab Report (Only Medical: CBC, Hemogram, Platelets, ESR, Blood Group)' },
+    { id: 'medical_biochem', label: '🧪 Liver & Kidney Function Medical Lab Report (Only Medical: LFT, KFT / RFT, Creatinine, Bilirubin, Uric Acid)' },
+    { id: 'medical_cardiac', label: '🫀 Lipid & Cardiac Profile Medical Lab Report (Only Medical: Cholesterol, Triglycerides, HDL, LDL, VLDL)' },
+    { id: 'medical_diabetes', label: '🔬 Diabetes & Endocrine Medical Report (Only Medical: HbA1c, Fasting Glucose, T3, T4, TSH Thyroid)' },
+    { id: 'medical_urine', label: '🧫 Urine, Stool & Pathology Medical Lab Report (Only Medical: Routine Urine, Microscopic, Stool, Culture)' },
+    { id: 'medical_imaging', label: '🩻 Radiology & Diagnostic Imaging Medical Report (Only Medical: X-Ray, Ultrasound USG, CT Scan, MRI, ECG)' },
+    { id: 'medical_prescription', label: '📋 Doctor Medical Prescription & Hospital Discharge Summary (Only Medical)' },
+    { id: 'general_medical', label: '🩺 Comprehensive Full Body Medical Health Checkup Report (Only Medical)' },
   ];
+
+  const validateMedicalFile = (file: File): boolean => {
+    const fileName = file.name.toLowerCase();
+    const nonMedicalKeywords = [
+      'rc', 'vehicle', 'car', 'bike', 'motor', 'driving', 'licence', 'license', 'rto', 'challan', 'traffic',
+      'fir', 'police', 'court', 'legal', 'lawyer', 'affidavit', 'deed', 'agreement', 'stamp_paper',
+      'property', 'registry', 'electricity', 'bill', 'invoice', 'receipt', 'tax', 'itr',
+      'salary', 'payslip', 'resume', 'cv', 'marksheet', 'degree', 'certificate', 'aadhaar', 'pan_card', 'passport', 'voter'
+    ];
+
+    const isNonMedical = nonMedicalKeywords.some(keyword => {
+      const regex = new RegExp(`(^|[_\\-\\s\\.])${keyword}([_\\-\\s\\.]|$)`, 'i');
+      return regex.test(fileName) || fileName.includes(keyword);
+    });
+
+    if (isNonMedical) {
+      setErrorState('❌ Non-medical document detected. DocoVerse exclusively accepts and simplifies Medical & Health Reports (e.g. CBC Blood Test, LFT, KFT, Lipid Profile, Thyroid, Diabetes, Urine, Radiology, Prescriptions). Other documents cannot be accepted.');
+      setSelectedFile(null);
+      return false;
+    }
+
+    return true;
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       if (file.size > 15 * 1024 * 1024) {
-        setErrorState('File size exceeds 15MB limit. Please upload a smaller document.');
+        setErrorState('File size exceeds 15MB limit. Please upload a smaller medical report file.');
+        return;
+      }
+      if (!validateMedicalFile(file)) {
         return;
       }
       setSelectedFile(file);
@@ -73,7 +98,10 @@ export const UploadView: React.FC<UploadViewProps> = ({
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const file = e.dataTransfer.files[0];
       if (file.size > 15 * 1024 * 1024) {
-        setErrorState('File size exceeds 15MB limit. Please upload a smaller document.');
+        setErrorState('File size exceeds 15MB limit. Please upload a smaller medical report file.');
+        return;
+      }
+      if (!validateMedicalFile(file)) {
         return;
       }
       setSelectedFile(file);
@@ -99,15 +127,39 @@ export const UploadView: React.FC<UploadViewProps> = ({
 
       setIsProcessing(false);
       onAnalysisComplete(result);
-    } catch (err) {
+    } catch (err: any) {
       setIsProcessing(false);
-      setErrorState("We couldn't read this document. Please try a clearer image or PDF.");
+      if (err?.message?.includes('NON_MEDICAL_DOCUMENT')) {
+        setErrorState('❌ Non-medical document rejected. DocoVerse only accepts medical lab reports and health documents.');
+      } else {
+        setErrorState("We couldn't read this medical document. Please try a clearer image or PDF.");
+      }
     }
   };
 
   return (
     <div style={{ maxWidth: '850px', margin: '0 auto' }}>
-      <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '24px' }}>
+        {/* Strictly Medical Notice Badge */}
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '6px 16px',
+            borderRadius: 'var(--radius-full)',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            border: '1px solid rgba(16, 185, 129, 0.3)',
+            color: 'var(--status-normal)',
+            fontSize: '0.85rem',
+            fontWeight: 700,
+            marginBottom: '14px',
+          }}
+        >
+          <ShieldCheck size={16} />
+          <span>🩺 Exclusively for Medical Lab & Health Reports</span>
+        </div>
+
         <h1 style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px' }}>
           {t.uploadTitle}
         </h1>
@@ -228,11 +280,11 @@ export const UploadView: React.FC<UploadViewProps> = ({
             </select>
           </div>
 
-          {/* Document Category / Auto Detect */}
+          {/* Medical Report Category / Auto Detect */}
           <div>
             <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '8px' }}>
               <Layers size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} />
-              {t.selectCategoryLabel}
+              {t.selectCategoryLabel} <span style={{ color: 'var(--status-normal)', fontSize: '0.8rem', fontWeight: 600 }}>(Strictly Medical Only)</span>
             </label>
             <select
               value={category}
@@ -254,6 +306,9 @@ export const UploadView: React.FC<UploadViewProps> = ({
                 </option>
               ))}
             </select>
+            <div style={{ fontSize: '0.78rem', color: 'var(--status-normal)', marginTop: '5px', fontWeight: 600 }}>
+              🩺 Strictly Medical: Only medical & diagnostic lab reports accepted
+            </div>
           </div>
         </div>
 
@@ -318,7 +373,7 @@ export const UploadView: React.FC<UploadViewProps> = ({
         }}
       >
         <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '12px' }}>
-          Don't have a report handy? Try pre-loaded verified sample reports:
+          Don't have a report handy? Try pre-loaded verified sample medical reports:
         </div>
         <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button className="btn-secondary" onClick={() => onSelectSample('cbc')} style={{ fontSize: '0.85rem' }}>
@@ -330,8 +385,8 @@ export const UploadView: React.FC<UploadViewProps> = ({
           <button className="btn-secondary" onClick={() => onSelectSample('lipid')} style={{ fontSize: '0.85rem' }}>
             🫀 Sample Lipid Profile
           </button>
-          <button className="btn-secondary" onClick={() => onSelectSample('insurance')} style={{ fontSize: '0.85rem' }}>
-            📑 Sample Insurance Bill
+          <button className="btn-secondary" onClick={() => onSelectSample('kft')} style={{ fontSize: '0.85rem' }}>
+            🔬 Sample Kidney (KFT)
           </button>
         </div>
       </div>

@@ -30,13 +30,13 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLanguage, onOpenUpl
       {/* Main Story Card */}
       <div className="card" style={{ padding: '36px', marginBottom: '32px' }}>
         <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '14px' }}>
-          Democratizing Document Understanding for Everyone
+          Democratizing Medical Report Understanding for Everyone
         </h2>
         <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '18px' }}>
-          Millions of individuals receive medical diagnostic reports, insurance settlement notices, discharge summaries, and legal documents every day. More often than not, these documents are filled with dense Latin terms, confusing reference intervals, and technical jargon that create immense anxiety for patients and their families.
+          Millions of patients and families receive medical diagnostic reports, pathology tests, blood panels, and hospital discharge summaries every day. More often than not, these documents are filled with dense medical jargon, complicated reference intervals, and clinical abbreviations that create immense anxiety and confusion.
         </p>
         <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '24px' }}>
-          <strong>DocoVerse</strong> was built to solve this exact problem: to act as an accessible bridge between complex technical documents and simple human understanding in 11 Indian and regional languages.
+          <strong>DocoVerse</strong> is an AI-assisted Medical Report Explainer built to bridge the gap between complex diagnostic lab reports and simple human understanding across 11 Indian languages.
         </p>
 
         {/* Pillars Grid */}

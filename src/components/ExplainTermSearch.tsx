@@ -65,10 +65,10 @@ export const ExplainTermSearch: React.FC<ExplainTermSearchProps> = ({
         </div>
 
         <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '6px' }}>
-          Don't understand a word in your report?
+          Don't understand a word in your medical report?
         </h3>
         <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
-          Type any medical, lab, vehicle, or legal abbreviation to get a crystal-clear explanation in seconds.
+          Type any medical, blood test, or diagnostic lab abbreviation to get a crystal-clear explanation in seconds.
         </p>
 
         {/* Search Input Box */}

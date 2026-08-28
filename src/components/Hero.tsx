@@ -194,7 +194,7 @@ export const Hero: React.FC<HeroProps> = ({
           </button>
 
           <button
-            onClick={() => onSelectSample('insurance')}
+            onClick={() => onSelectSample('kft')}
             style={{
               padding: '7px 14px',
               borderRadius: 'var(--radius-md)',
@@ -209,8 +209,8 @@ export const Hero: React.FC<HeroProps> = ({
               transition: 'all 0.15s ease',
             }}
           >
-            <FileCheck size={14} color="#6366f1" />
-            <span>Insurance Claim Bill</span>
+            <Activity size={14} color="#6366f1" />
+            <span>Kidney (KFT) Report</span>
           </button>
         </div>
       </div>
