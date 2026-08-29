@@ -10,6 +10,7 @@ import { ReportDictionaryView } from './components/ReportDictionaryView';
 import { ReportGuidesView } from './components/ReportGuidesView';
 import { FreeToolsView } from './components/FreeToolsView';
 import { ForOrganizationsView } from './components/ForOrganizationsView';
+import { TopHospitalsView } from './components/TopHospitalsView';
 import { AboutView } from './components/AboutView';
 import { PrivacyView } from './components/PrivacyView';
 import { Footer } from './components/Footer';
@@ -161,7 +162,15 @@ export function App() {
           />
         )}
 
-        {/* VIEW 7: FOR ORGANIZATIONS & HOSPITALS */}
+        {/* VIEW 7: TOP HOSPITALS DIRECTORY */}
+        {currentView === 'hospitals' && (
+          <TopHospitalsView 
+            currentLanguage={currentLanguage} 
+            onOpenUpload={handleOpenUpload}
+          />
+        )}
+
+        {/* VIEW 8: FOR ORGANIZATIONS & HOSPITALS */}
         {currentView === 'organizations' && (
           <ForOrganizationsView currentLanguage={currentLanguage} />
         )}

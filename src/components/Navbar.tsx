@@ -113,6 +113,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             {t.navGuides}
           </button>
           <button 
+            className={`nav-link-btn ${currentView === 'hospitals' ? 'active' : ''}`}
+            onClick={() => handleNavClick('hospitals')}
+          >
+            {t.navHospitals || 'Top Hospitals'}
+          </button>
+          <button 
             className={`nav-link-btn ${currentView === 'organizations' ? 'active' : ''}`}
             onClick={() => handleNavClick('organizations')}
           >
@@ -254,10 +260,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           📚 <span>{t.navGuides}</span>
         </button>
         <button 
+          className={`mobile-scroll-btn ${currentView === 'hospitals' ? 'active' : ''}`}
+          onClick={() => handleNavClick('hospitals')}
+        >
+          🏥 <span>{t.navHospitals || 'Top Hospitals'}</span>
+        </button>
+        <button 
           className={`mobile-scroll-btn ${currentView === 'organizations' ? 'active' : ''}`}
           onClick={() => handleNavClick('organizations')}
         >
-          🏥 <span>{t.navForOrg}</span>
+          🏢 <span>{t.navForOrg}</span>
         </button>
         <button 
           className={`mobile-scroll-btn ${currentView === 'about' ? 'active' : ''}`}
@@ -291,7 +303,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button className={`nav-link-btn ${currentView === 'tools' ? 'active' : ''}`} onClick={() => handleNavClick('tools')}>🛠 {t.navFreeTools}</button>
           <button className={`nav-link-btn ${currentView === 'dictionary' ? 'active' : ''}`} onClick={() => handleNavClick('dictionary')}>📖 {t.navDictionary}</button>
           <button className={`nav-link-btn ${currentView === 'guides' ? 'active' : ''}`} onClick={() => handleNavClick('guides')}>📚 {t.navGuides}</button>
-          <button className={`nav-link-btn ${currentView === 'organizations' ? 'active' : ''}`} onClick={() => handleNavClick('organizations')}>🏥 {t.navForOrg}</button>
+          <button className={`nav-link-btn ${currentView === 'hospitals' ? 'active' : ''}`} onClick={() => handleNavClick('hospitals')}>🏥 {t.navHospitals || 'Top Hospitals'}</button>
+          <button className={`nav-link-btn ${currentView === 'organizations' ? 'active' : ''}`} onClick={() => handleNavClick('organizations')}>🏢 {t.navForOrg}</button>
           <button className={`nav-link-btn ${currentView === 'about' ? 'active' : ''}`} onClick={() => handleNavClick('about')}>ℹ️ {t.navAbout}</button>
           <button className={`nav-link-btn ${currentView === 'privacy' ? 'active' : ''}`} onClick={() => handleNavClick('privacy')}>🔒 {t.navPrivacy}</button>
           

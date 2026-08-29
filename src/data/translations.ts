@@ -13,6 +13,7 @@ export interface Translations {
   navAbout: string;
   navPrivacy: string;
   navForOrg: string;
+  navHospitals: string;
   heroHeading: string;
   heroSubtitle: string;
   btnUploadReport: string;
@@ -105,6 +106,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'About',
     navPrivacy: 'Privacy',
     navForOrg: 'For Organizations',
+    navHospitals: 'Top Hospitals',
     heroHeading: 'Understand Any Report. In Simple Language.',
     heroSubtitle: 'Upload a complicated document and get a clear, easy-to-understand explanation in the language you prefer.',
     btnUploadReport: 'Upload a Report',
@@ -210,6 +212,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'हमारे बारे में',
     navPrivacy: 'गोपनीयता',
     navForOrg: 'संस्थाओं के लिए',
+    navHospitals: 'शीर्ष अस्पताल',
     heroHeading: 'हर रिपोर्ट समझें। अपनी आसान भाषा में।',
     heroSubtitle: 'कोई भी मुश्किल रिपोर्ट अपलोड करें और अपनी पसंदीदा भाषा में स्पष्ट और सरल व्याख्या पाएं।',
     btnUploadReport: 'रिपोर्ट अपलोड करें',
@@ -315,6 +318,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'আমাদের সম্পর্কে',
     navPrivacy: 'গোপনীয়তা',
     navForOrg: 'সংস্থাগুলির জন্য',
+    navHospitals: 'শীর্ষ হাসপাতাল',
     heroHeading: 'যেকোনো রিপোর্ট সহজে বুঝুন। নিজের ভাষায়।',
     heroSubtitle: 'যেকোনো জটিল মেডিকেল বা অফিসিয়াল রিপোর্ট আপলোড করে নিজের ভাষায় সহজ ব্যাখ্যা পান।',
     btnUploadReport: 'রিপোর্ট আপলোড করুন',
@@ -405,6 +409,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'आमच्याबद्दल',
     navPrivacy: 'गोपनीयता',
     navForOrg: 'संस्थांसाठी',
+    navHospitals: 'प्रमुख रुग्णालये',
     heroHeading: 'कोणताही रिपोर्ट समजून घ्या. सोप्या मराठीत.',
     heroSubtitle: 'कठीण मेडिकल किंवा सरकारी रिपोर्ट अपलोड करा आणि तुमच्या पसंतीच्या भाषेत सहज स्पष्टीकरण मिळवा.',
     btnUploadReport: 'रिपोर्ट अपलोड करा',
@@ -495,6 +500,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'எங்களை பற்றி',
     navPrivacy: 'தனியுரிமை',
     navForOrg: 'நிறுவனங்களுக்கு',
+    navHospitals: 'முக்கிய மருத்துவமனைகள்',
     heroHeading: 'எந்த அறிக்கையையும் எளிய மொழியில் புரிந்து கொள்ளுங்கள்.',
     heroSubtitle: 'மருத்துவ அறிக்கைகளை பதிவேற்றி உங்கள் தாய்மொழியில் எளிய விளக்கம் பெறுங்கள்.',
     btnUploadReport: 'அறிக்கையை பதிவேற்று',
@@ -585,6 +591,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'మా గురించి',
     navPrivacy: 'గోప్యత',
     navForOrg: 'సంస్థల కోసం',
+    navHospitals: 'ప్రముఖ ఆసుపత్రులు',
     heroHeading: 'ఏ రిపోర్ట్‌నైనా సులభమైన భాషలో అర్థం చేసుకోండి.',
     heroSubtitle: 'మీ మెడికల్ రిపోర్ట్‌ను అప్‌లోడ్ చేసి సులభమైన వివరణ పొందండి.',
     btnUploadReport: 'రిపోర్ట్ అప్‌లోడ్ చేయండి',
@@ -675,6 +682,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'અમારા વિશે',
     navPrivacy: 'ગોપનીયતા',
     navForOrg: 'સંસ્થાઓ માટે',
+    navHospitals: 'મુખ્ય હોસ્પિટલો',
     heroHeading: 'કોઈપણ રિપોર્ટ સમજો. સરળ ભાષામાં.',
     heroSubtitle: 'કોઈપણ મુશ્કેલ રિપોર્ટ અપલોડ કરો અને તમારી ભાષામાં સરળ સમજૂતી મેળવો.',
     btnUploadReport: 'રિપોર્ટ અપલોડ કરો',
@@ -765,6 +773,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'ನಮ್ಮ ಬಗ್ಗೆ',
     navPrivacy: 'ಗೌಪ್ಯತೆ',
     navForOrg: 'ಸಂಸ್ಥೆಗಳಿಗೆ',
+    navHospitals: 'ಪ್ರಮುಖ ಆಸ್ಪತ್ರೆಗಳು',
     heroHeading: 'ಯಾವುದೇ ವರದಿಯನ್ನು ಸರಳವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.',
     heroSubtitle: 'ಕ್ಲಿಷ್ಟಕರ ವೈದ್ಯಕೀಯ ವರದಿಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಕನ್ನಡದಲ್ಲಿ ಸರಳ ವಿವರಣೆ ಪಡೆಯಿರಿ.',
     btnUploadReport: 'ವರದಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ',
@@ -855,6 +864,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'ഞങ്ങളെക്കുറിച്ച്',
     navPrivacy: 'സ്വകാര്യത',
     navForOrg: 'സ്ഥാപനങ്ങൾക്കായി',
+    navHospitals: 'പ്രമുഖ ആശുപത്രികൾ',
     heroHeading: 'ഏത് റിപ്പോർട്ടും ലളിതമായ ഭാഷയിൽ മനസ്സിലാക്കൂ.',
     heroSubtitle: 'മെഡിക്കൽ റിപ്പോർട്ടുകൾ അപ്‌ലോഡ് ചെയ്ത് ലളിതമായ മലയാളത്തിൽ വിവരണം നേടൂ.',
     btnUploadReport: 'റിപ്പോർട്ട് അപ്‌ലോഡ് ചെയ്യുക',
@@ -945,6 +955,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'ਸਾਡੇ ਬਾਰੇ',
     navPrivacy: 'ਗੋਪਨੀਯਤਾ',
     navForOrg: 'ਸੰਸਥਾਵਾਂ ਲਈ',
+    navHospitals: 'ਮੁੱਖ ਹਸਪਤਾਲ',
     heroHeading: 'ਕਿਸੇ ਵੀ ਰਿਪੋਰਟ ਨੂੰ ਸਰਲ ਭਾਸ਼ਾ ਵਿੱਚ ਸਮਝੋ।',
     heroSubtitle: 'ਮੈਡੀਕਲ ਰਿਪੋਰਟ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਆਸਾਨ ਵਿਆਖਿਆ ਪ੍ਰਾਪਤ ਕਰੋ।',
     btnUploadReport: 'ਰਿਪੋਰਟ ਅੱਪਲੋਡ ਕਰੋ',
@@ -1035,6 +1046,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navAbout: 'ہمارے بارے میں',
     navPrivacy: 'رازداری',
     navForOrg: 'اداروں کے لیے',
+    navHospitals: 'نمایاں ہسپتال',
     heroHeading: 'کوئی بھی رپورٹ سمجھیں، آسان زبان میں۔',
     heroSubtitle: 'پیچیدہ میڈیکل یا دفتری دستاویزات اپ لوڈ کریں اور اپنی پسندیدہ زبان میں آسان فہم وضاحت حاصل کریں۔',
     btnUploadReport: 'رپورٹ اپ لوڈ کریں',

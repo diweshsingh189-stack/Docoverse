@@ -69,7 +69,8 @@ export const Footer: React.FC<FooterProps> = ({
               <button onClick={() => onNavigate('tools')} style={{ textAlign: 'left', color: 'inherit' }}>🛠 {t.navFreeTools} (10 Tools)</button>
               <button onClick={() => onNavigate('dictionary')} style={{ textAlign: 'left', color: 'inherit' }}>📖 {t.navDictionary}</button>
               <button onClick={() => onNavigate('guides')} style={{ textAlign: 'left', color: 'inherit' }}>📚 {t.navGuides}</button>
-              <button onClick={() => onNavigate('organizations')} style={{ textAlign: 'left', color: 'inherit' }}>🏥 {t.navForOrg}</button>
+              <button onClick={() => onNavigate('hospitals')} style={{ textAlign: 'left', color: 'inherit' }}>🏥 {t.navHospitals || 'Top Hospitals'}</button>
+              <button onClick={() => onNavigate('organizations')} style={{ textAlign: 'left', color: 'inherit' }}>🏢 {t.navForOrg}</button>
               <button onClick={() => onNavigate('about')} style={{ textAlign: 'left', color: 'inherit' }}>ℹ️ {t.navAbout}</button>
               <button onClick={() => onNavigate('privacy')} style={{ textAlign: 'left', color: 'inherit' }}>🔒 {t.navPrivacy}</button>
             </div>

@@ -108,3 +108,32 @@ export interface FeedbackSubmission {
   comment?: string;
   timestamp: number;
 }
+
+export type HospitalType = 
+  | 'Government / Apex Institute'
+  | 'Private Multispecialty'
+  | 'Super Specialty Centre'
+  | 'Charitable / Non-Profit'
+  | 'Specialized Research Institute';
+
+export interface Hospital {
+  id: string;
+  name: string;
+  type: HospitalType;
+  established?: number;
+  accreditations: string[];
+  city: string;
+  state: string;
+  address: string;
+  pincode: string;
+  landmark?: string;
+  phone: string;
+  emergencyPhone: string;
+  website: string;
+  mapUrl: string;
+  specialties: string[];
+  facilities: string[];
+  bedCapacity?: string;
+  description: string;
+}
+
