@@ -7,6 +7,7 @@ export interface Translations {
   navHome: string;
   navUpload: string;
   navFreeTools: string;
+  navNormalRanges?: string;
   navDictionary: string;
   navGuides: string;
   navLanguages: string;
@@ -100,6 +101,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navHome: 'Home',
     navUpload: 'Upload Report',
     navFreeTools: 'Free Tools',
+    navNormalRanges: 'Normal Range Chart',
     navDictionary: 'Report Dictionary',
     navGuides: 'Report Guides',
     navLanguages: 'Languages',
@@ -206,6 +208,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     navHome: 'होम',
     navUpload: 'रिपोर्ट अपलोड करें',
     navFreeTools: 'फ्री टूल्स',
+    navNormalRanges: 'नॉर्मल रेंज चार्ट',
     navDictionary: 'रिपोर्ट डिक्शनरी',
     navGuides: 'रिपोर्ट गाइड्स',
     navLanguages: 'भाषाएं',

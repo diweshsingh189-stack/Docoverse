@@ -21,11 +21,13 @@ import { FREE_TOOLS_LIST, ToolDefinition } from '../data/tools';
 interface FreeToolsViewProps {
   currentLanguage: Language;
   onOpenUpload: () => void;
+  onNavigateToRanges?: () => void;
 }
 
 export const FreeToolsView: React.FC<FreeToolsViewProps> = ({
   currentLanguage,
   onOpenUpload,
+  onNavigateToRanges,
 }) => {
   const [selectedToolId, setSelectedToolId] = useState<string>('bmi-calculator');
 
@@ -238,6 +240,32 @@ export const FreeToolsView: React.FC<FreeToolsViewProps> = ({
               )}
             </button>
           ))}
+
+          {onNavigateToRanges && (
+            <div style={{ marginTop: '12px', paddingTop: '12px', borderTop: '1px solid var(--border-subtle)' }}>
+              <button
+                onClick={onNavigateToRanges}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                  border: '1px solid rgba(14, 165, 233, 0.3)',
+                  color: 'var(--brand-primary)',
+                  fontWeight: 700,
+                  fontSize: '0.84rem',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                }}
+              >
+                <span style={{ fontSize: '1.1rem' }}>🩺</span>
+                <span>Full Body Normal Range Chart</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Active Tool Interactive Box */}

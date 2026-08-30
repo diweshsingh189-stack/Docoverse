@@ -101,6 +101,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             {t.navFreeTools}
           </button>
           <button 
+            className={`nav-link-btn ${currentView === 'ranges' ? 'active' : ''}`}
+            onClick={() => handleNavClick('ranges')}
+          >
+            {t.navNormalRanges || 'Normal Range Chart'}
+          </button>
+          <button 
             className={`nav-link-btn ${currentView === 'dictionary' ? 'active' : ''}`}
             onClick={() => handleNavClick('dictionary')}
           >
@@ -248,6 +254,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           🛠 <span>{t.navFreeTools}</span>
         </button>
         <button 
+          className={`mobile-scroll-btn ${currentView === 'ranges' ? 'active' : ''}`}
+          onClick={() => handleNavClick('ranges')}
+        >
+          🩺 <span>{t.navNormalRanges || 'Range Chart'}</span>
+        </button>
+        <button 
           className={`mobile-scroll-btn ${currentView === 'dictionary' ? 'active' : ''}`}
           onClick={() => handleNavClick('dictionary')}
         >
@@ -301,6 +313,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button className={`nav-link-btn ${currentView === 'home' ? 'active' : ''}`} onClick={() => handleNavClick('home')}>🏠 {t.navHome}</button>
           <button className={`nav-link-btn ${currentView === 'upload' ? 'active' : ''}`} onClick={() => handleNavClick('upload')}>📤 {t.navUpload}</button>
           <button className={`nav-link-btn ${currentView === 'tools' ? 'active' : ''}`} onClick={() => handleNavClick('tools')}>🛠 {t.navFreeTools}</button>
+          <button className={`nav-link-btn ${currentView === 'ranges' ? 'active' : ''}`} onClick={() => handleNavClick('ranges')}>🩺 {t.navNormalRanges || 'Normal Range Chart'}</button>
           <button className={`nav-link-btn ${currentView === 'dictionary' ? 'active' : ''}`} onClick={() => handleNavClick('dictionary')}>📖 {t.navDictionary}</button>
           <button className={`nav-link-btn ${currentView === 'guides' ? 'active' : ''}`} onClick={() => handleNavClick('guides')}>📚 {t.navGuides}</button>
           <button className={`nav-link-btn ${currentView === 'hospitals' ? 'active' : ''}`} onClick={() => handleNavClick('hospitals')}>🏥 {t.navHospitals || 'Top Hospitals'}</button>

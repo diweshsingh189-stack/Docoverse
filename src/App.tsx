@@ -9,6 +9,7 @@ import { ReportDashboard } from './components/ReportDashboard';
 import { ReportDictionaryView } from './components/ReportDictionaryView';
 import { ReportGuidesView } from './components/ReportGuidesView';
 import { FreeToolsView } from './components/FreeToolsView';
+import { NormalRangesView } from './components/NormalRangesView';
 import { ForOrganizationsView } from './components/ForOrganizationsView';
 import { TopHospitalsView } from './components/TopHospitalsView';
 import { AboutView } from './components/AboutView';
@@ -157,6 +158,18 @@ export function App() {
         {/* VIEW 6: FREE 10 HEALTH & DOC TOOLS */}
         {currentView === 'tools' && (
           <FreeToolsView
+            currentLanguage={currentLanguage}
+            onOpenUpload={handleOpenUpload}
+            onNavigateToRanges={() => {
+              setCurrentView('ranges');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {/* VIEW 6.5: FULL BODY NORMAL RANGE CHART */}
+        {currentView === 'ranges' && (
+          <NormalRangesView
             currentLanguage={currentLanguage}
             onOpenUpload={handleOpenUpload}
           />
